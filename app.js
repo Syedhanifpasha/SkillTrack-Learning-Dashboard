@@ -33,6 +33,7 @@ if (typeof document !== "undefined") {
   const list = $("#task-list");
   let tasks = loadTasks();
   let currentFilter = "all";
+  let currentView = "dashboard";
 
   $("#today-date").textContent = new Intl.DateTimeFormat("en", { weekday:"short", month:"short", day:"numeric", year:"numeric" }).format(new Date());
 
@@ -50,7 +51,7 @@ if (typeof document !== "undefined") {
 
   function render() {
     list.replaceChildren();
-    const visible = filterTasks(tasks, currentFilter);
+    const visible = filterTasks(tasks, currentFilter).filter(task => currentView !== "goals" || task.category === "Learning");
     $("#empty-state").hidden = visible.length > 0;
     visible.forEach(task => {
       const item = document.createElement("li");
