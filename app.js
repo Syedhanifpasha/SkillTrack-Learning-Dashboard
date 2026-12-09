@@ -97,11 +97,15 @@ if (typeof document !== "undefined") {
   });
   document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => {
     document.querySelectorAll("[data-view]").forEach(item => item.classList.toggle("active", item === button));
-    if (button.dataset.view === "goals") {
-      $("#list-heading").textContent = "Learning goals";
+    currentView = button.dataset.view;
+    currentFilter = "all";
+    document.querySelectorAll("[data-filter]").forEach(item => item.classList.toggle("active", item.dataset.filter === "all"));
+    if (currentView === "goals") {
+      $("#list-heading").textContent = "Learning tasks";
       $("#task-category").value = "Learning";
-    } else $("#list-heading").textContent = button.dataset.view === "tasks" ? "My tasks" : "Your tasks";
-    if (button.dataset.view === "tasks") { currentFilter = "all"; }
+    } else {
+      $("#list-heading").textContent = currentView === "tasks" ? "My tasks" : "Your tasks";
+    }
     render();
   }));
   render();
