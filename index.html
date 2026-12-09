@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillTrack helps you organize learning goals, manage tasks and track progress.">
+  <meta name="theme-color" content="#101827">
+  <title>SkillTrack — Learning Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="SkillTrack home"><span class="brand-mark">S</span><span>SkillTrack</span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="tasks"><span>✓</span> My tasks</button>
+      <button class="nav-item" data-view="goals"><span>◎</span> Learning goals</button>
+      <div class="sidebar-bottom"><div class="mini-profile"><div class="avatar">ST</div><div><strong>My workspace</strong><small>Personal learning</small></div></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1 id="page-title">Good to see you <span>👋</span></h1></div><div class="date-pill" id="today-date"></div></header>
+      <section class="welcome-card"><div><p class="eyebrow light">SMALL STEPS, BIG PROGRESS</p><h2>Make today count.</h2><p>Plan your work, build consistent habits, and keep moving toward your goals.</p><button class="primary-btn" id="quick-add">＋ Add a task</button></div><div class="welcome-art" aria-hidden="true">✦</div></section>
+      <section class="stats-grid" aria-label="Your progress">
+        <article class="stat-card"><span class="stat-icon violet">▤</span><p>Total tasks</p><strong id="total-count">0</strong><small>Across your workspace</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>Completed</p><strong id="completed-count">0</strong><small>Tasks finished</small></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><p>In progress</p><strong id="active-count">0</strong><small>Keep the momentum</small></article>
+        <article class="stat-card"><span class="stat-icon blue">◎</span><p>Overall progress</p><strong id="progress-count">0%</strong><small>Completion rate</small></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel tasks-panel"><div class="panel-heading"><div><p class="eyebrow">STAY ORGANIZED</p><h2 id="list-heading">Your tasks</h2></div><button class="text-btn" id="show-all">View all →</button></div>
+          <form id="task-form" class="task-form"><label class="sr-only" for="task-input">Task title</label><input id="task-input" maxlength="90" placeholder="What do you want to work on?" required><select id="task-category" aria-label="Task category"><option>Learning</option><option>Project</option><option>Practice</option><option>Personal</option></select><button class="primary-btn" type="submit">Add task</button></form>
+          <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">Active</button><button class="filter" data-filter="completed">Completed</button></div>
+          <ul id="task-list" class="task-list"></ul><p id="empty-state" class="empty-state">No tasks yet. Add your first task above.</p>
+        </article>
+        <aside class="panel progress-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h2>Learning progress</h2></div><span class="target-icon">✧</span></div><div class="progress-ring" id="progress-ring"><div><strong id="ring-value">0%</strong><small>completed</small></div></div><p class="progress-note" id="progress-note">Every completed task is a step forward.</p><div class="tip-box"><strong>💡 Consistency tip</strong><p>Set one small learning target each day. A little progress adds up.</p></div></aside>
+      </section>
+      <footer>SkillTrack <span>·</span> Built to make learning progress visible.</footer>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
